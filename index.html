@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hady & Intan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        header {
+            background: linear-gradient(to right, #ff6b6b, #ff8e8e);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.5);
+            animation: float 6s infinite ease-in-out;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .couple-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            padding: 20px 40px;
+            border-radius: 15px;
+            position: relative;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .hady {
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            transform: rotate(-5deg);
+        }
+
+        .intan {
+            background: linear-gradient(to right, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            transform: rotate(5deg);
+        }
+
+        .and {
+            font-size: 3rem;
+            color: #ff6b6b;
+            animation: pulse 2s infinite;
+        }
+
+        .content {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .love-message {
+            font-size: 1.8rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            position: relative;
+            padding: 20px;
+        }
+
+        .love-message::before, .love-message::after {
+            content: """;
+            font-size: 4rem;
+            color: #ff6b6b;
+            position: absolute;
+            opacity: 0.3;
+        }
+
+        .love-message::before {
+            top: -20px;
+            left: -20px;
+        }
+
+        .love-message::after {
+            bottom: -50px;
+            right: -20px;
+            transform: rotate(180deg);
+        }
+
+        .memories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .memory-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .memory-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .img1 { background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1533143708019-a4c1c1b1e13d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80'); }
+        .img2 { background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1516487200032-8532cb603261?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80'); }
+        .img3 { background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1529254479751-fbacb4c7b987?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80'); }
+
+        .memory-title {
+            padding: 20px;
+            font-size: 1.3rem;
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+
+        .countdown {
+            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .countdown-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .timer-box {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px 15px;
+            min-width: 100px;
+        }
+
+        .timer-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .timer-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px);
+            color: #ff6b6b;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .couple-container { flex-direction: column; gap: 15px; }
+            .name { font-size: 2rem; padding: 15px 30px; }
+            .and { margin: 10px 0; }
+            .love-message { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="hearts">
+                <i class="heart fas fa-heart" style="top: 10%; left: 10%; font-size: 1.5rem;"></i>
+                <i class="heart fas fa-heart" style="top: 30%; left: 80%; font-size: 2rem;"></i>
+                <i class="heart fas fa-heart" style="top: 70%; left: 15%; font-size: 1.2rem;"></i>
+                <i class="heart fas fa-heart" style="top: 50%; left: 90%; font-size: 1.8rem;"></i>
+                <i class="heart fas fa-heart" style="top: 20%; left: 40%; font-size: 1.5rem;"></i>
+            </div>
+            <h1>Hady & Intan</h1>
+            <p style="font-size: 1.3rem; opacity: 0.9;">Cinta Sejati Tak Terbatas Waktu</p>
+            
+            <div class="couple-container">
+                <div class="name hady">HADY</div>
+                <div class="and"><i class="fas fa-heart"></i></div>
+                <div class="name intan">INTAN</div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="love-message">
+                "Dalam setiap detik waktu, dalam setiap helaan nafas, cinta kami tumbuh semakin kuat. 
+                Hady dan Intan, dua hati yang bersatu dalam satu jiwa, menciptakan kisah cinta yang abadi."
+            </div>
+            
+            <div class="memories">
+                <div class="memory-card">
+                    <div class="memory-img img1"></div>
+                    <div class="memory-title">Pertemuan Pertama</div>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-img img2"></div>
+                    <div class="memory-title">Momen Spesial</div>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-img img3"></div>
+                    <div class="memory-title">Petualangan Bersama</div>
+                </div>
+            </div>
+            
+            <div class="countdown">
+                <div class="countdown-title">Waktu Bersama Kita</div>
+                <div class="timer">
+                    <div class="timer-box">
+                        <div class="timer-value" id="years">2</div>
+                        <div class="timer-label">Tahun</div>
+                    </div>
+                    <div class="timer-box">
+                        <div class="timer-value" id="months">7</div>
+                        <div class="timer-label">Bulan</div>
+                    </div>
+                    <div class="timer-box">
+                        <div class="timer-value" id="days">24</div>
+                        <div class="timer-label">Hari</div>
+                    </div>
+                    <div class="timer-box">
+                        <div class="timer-value" id="hours">16</div>
+                        <div class="timer-label">Jam</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Hady & Intan - Kisah Cinta Abadi</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.7;">© 2023 Dibuat dengan <i class="fas fa-heart" style="color: #ff6b6b;"></i> untuk Hady & Intan</p>
+        </footer>
+    </div>
+
+    <script>
+        // Animasi nama Hady dan Intan
+        const names = document.querySelectorAll('.name');
+        names.forEach(name => {
+            name.addEventListener('mouseover', () => {
+                name.style.transform = name.classList.contains('hady') 
+                    ? 'rotate(-8deg) scale(1.1)' 
+                    : 'rotate(8deg) scale(1.1)';
+            });
+            
+            name.addEventListener('mouseout', () => {
+                name.style.transform = name.classList.contains('hady') 
+                    ? 'rotate(-5deg)' 
+                    : 'rotate(5deg)';
+            });
+        });
+        
+        // Update waktu cinta secara acak (simulasi)
+        setInterval(() => {
+            document.getElementById('days').textContent = 
+                Math.floor(Math.random() * 30) + 1;
+            document.getElementById('hours').textContent = 
+                Math.floor(Math.random() * 24);
+        }, 5000);
+        
+        // Animasi hati di header
+        const hearts = document.querySelectorAll('.heart');
+        hearts.forEach((heart, index) => {
+            heart.style.animationDelay = `${index * 0.5}s`;
+        });
+    </script>
+</body>
+</html>
